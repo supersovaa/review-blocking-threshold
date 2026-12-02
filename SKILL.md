@@ -31,8 +31,18 @@ Internal identifiers, incidental ordering, and hypothetical future uses alone do
 ## Ground blocking findings
 
 For each blocking finding, identify the affected current responsibility or settled contract, the concrete consequence, and evidence connecting it to the reviewed change and, where applicable, its governing plan.
-For a claimed failure path, identify a feasible sequence with contract-valid inputs or inputs covered by the required defense scope.
 Classify improvements that do not meet the material-impact threshold as non-blocking suggestions or omit them from the review result.
+
+### Classify a runtime failure
+
+Record both pieces of evidence before assigning a blocking verdict in chat or an automated review:
+
+1. Cite a supported entry point and trace how its caller supplies the specific input or state needed for the failure. Alternatively, cite the contract that covers that condition, including any required defense for invalid input. Check the caller's actual arguments and defaults, or the wording of the guarantee, against the reproducer's preconditions.
+2. Trace that same condition through the reviewed change to a concrete consequence for the caller or contract. A reproduction or a code trace can establish the consequence.
+
+If either piece of evidence is missing, keep the observation non-blocking. A direct call to an internal component can demonstrate the consequence once a supported path or guarantee establishes the precondition.
+
+For example, if a scheduler always supplies both seat assignments, a direct worker test that omits them establishes no failure of the scheduler. If the scheduler supplies both and the worker scores a seat with the other model, the traced assignment and incorrect result support a blocking finding.
 
 ## Responsibility boundary
 
