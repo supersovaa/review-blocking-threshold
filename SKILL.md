@@ -37,7 +37,7 @@ Classify improvements that do not meet the material-impact threshold as non-bloc
 
 Record both pieces of evidence before assigning a blocking verdict in chat or an automated review:
 
-1. Cite a supported entry point and trace how its caller supplies the specific input or state needed for the failure. Alternatively, cite the contract that covers that condition, including any required defense for invalid input. Check the caller's actual arguments and defaults, or the wording of the guarantee, against the reproducer's preconditions.
+1. Trace how execution from a supported entry point can reach the condition needed for the failure. If the condition depends on caller input, check the actual arguments and defaults. If it arises internally, trace the state changes or order of operations that can produce it. Alternatively, cite the contract that covers the condition, including any required defense for invalid input.
 2. Trace that same condition through the reviewed change to a concrete consequence for the caller or contract. A reproduction or a code trace can establish the consequence.
 
 If either piece of evidence is missing, keep the observation non-blocking. A direct call to an internal component can demonstrate the consequence once a supported path or guarantee establishes the precondition.
