@@ -7,6 +7,12 @@ description: Use when reviewing code, plans, documents, or other deliverables. C
 
 In a single-user AI-agent review, apply the material-impact threshold when deciding whether a finding blocks completion or belongs among optional refinements.
 
+## 呼び出し経路
+
+| 大分類 | 詳細分類 |
+| --- | --- |
+| レビュー | すべてのレビュー |
+
 ## Establish the review contract
 
 Read the current deliverable's purpose, scope, and relevant authoritative requirements, design, and decisions before classifying a finding.
